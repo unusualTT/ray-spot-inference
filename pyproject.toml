@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ray-spot-inference"
+version = "0.1.0"
+description = "Fault-tolerant batch inference on spot instances with Ray, exactly-once shard commits, and a cost/SLA simulator."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Raimi Adebayo" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+ray = ["ray[default]>=2.9"]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+spotinfer = "spotinfer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ray: integration tests that start a local Ray instance"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
